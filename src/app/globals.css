@@ -1,0 +1,150 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #000000;
+  --bg-surface: #0d0d0f;
+  --bg-elevated: #141417;
+  --border-subtle: #27272a;
+  --border-hover: #3f3f46;
+  --ink-primary: #ffffff;
+  --ink-secondary: #d4d4d8;
+  --ink-muted: #a1a1aa;
+  --ink-dim: #71717a;
+  --accent-blue: #3b82f6;
+  --accent-blue-bright: #60a5fa;
+  --accent-red: #ef4444;
+  --accent-red-bright: #f87171;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  background-color: #000000;
+  color: #ffffff;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgba(59, 130, 246, 0.35);
+  color: #ffffff;
+}
+
+/* Subtle dark scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #000000;
+}
+::-webkit-scrollbar-thumb {
+  background: #27272a;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3f3f46;
+}
+
+/* Magic UI-inspired ambient dot grid */
+.bg-dot-grid {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Shimmer sweep animation for primary CTAs */
+@keyframes shimmer-sweep {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(260%) skewX(-18deg);
+  }
+}
+
+.shimmer-btn {
+  position: relative;
+  overflow: hidden;
+}
+.shimmer-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 40%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.55),
+    transparent
+  );
+  transform: translateX(-120%) skewX(-18deg);
+  pointer-events: none;
+}
+.shimmer-btn:hover::after {
+  animation: shimmer-sweep 0.8s ease-out forwards;
+}
+
+/* Dark shimmer for blue/red buttons */
+.shimmer-btn-dark {
+  position: relative;
+  overflow: hidden;
+}
+.shimmer-btn-dark::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 40%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.28),
+    transparent
+  );
+  transform: translateX(-120%) skewX(-18deg);
+  pointer-events: none;
+}
+.shimmer-btn-dark:hover::after {
+  animation: shimmer-sweep 0.8s ease-out forwards;
+}
+
+/* Animated beam flow line */
+@keyframes beam-travel {
+  0% {
+    stroke-dashoffset: 160;
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+.animate-beam {
+  stroke-dasharray: 44 116;
+  animation: beam-travel 2.4s linear infinite;
+}
+
+/* Slow ambient border pulse */
+@keyframes pulse-border-blue {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(59, 130, 246, 0);
+  }
+  50% {
+    box-shadow: 0 0 22px 0 rgba(59, 130, 246, 0.28);
+  }
+}
+.animate-glow-blue {
+  animation: pulse-border-blue 2.8s ease-in-out infinite;
+}
